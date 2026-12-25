@@ -1,0 +1,28 @@
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: soc-dvwa
+    restart: unless-stopped
+    networks:
+      - wazuh_net
+
+  linux-web-target:
+    build: .
+    container_name: linux-web-target
+    hostname: linux-web-target
+    restart: unless-stopped
+    # Bound to localhost only so lab SSH and DVWA are never exposed to LAN
+    ports:
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:2222:22"
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - dvwa
+    networks:
+      - wazuh_net
+
+networks:
+  wazuh_net:
+    external: true
+    name: single-node_default

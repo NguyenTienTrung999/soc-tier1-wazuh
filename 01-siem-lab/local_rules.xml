@@ -1,0 +1,20 @@
+<!-- Custom SOC Lab Rules (Wazuh 4.14.12) -->
+<group name="local,web,recon,">
+  <rule id="100101" level="8">
+    <if_sid>31101, 31108</if_sid>
+    <url type="pcre2">(\.env|\.git|backup\.sql|wp-login\.php|phpinfo\.php)</url>
+    <description>SOC Lab: Sensitive web file probing detected ($(url)) from $(srcip)</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+  </rule>
+
+  <rule id="100102" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>100101</if_matched_sid>
+    <same_source_ip />
+    <description>SOC Lab: Automated sensitive file scanning (5+ probes in 60s) from $(srcip)</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+  </rule>
+</group>
